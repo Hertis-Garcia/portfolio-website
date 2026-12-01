@@ -61,7 +61,7 @@ export default function Footer() {
           letterSpacing: "0.1em",
         }}
       >
-        © 2026 Your Name. Built with precision.
+        Darius John S. Garcia; Always Learning by Doing. 
       </p>
     </footer>
   );
