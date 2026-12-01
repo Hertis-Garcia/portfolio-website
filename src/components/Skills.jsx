@@ -103,7 +103,7 @@ function CertificateModal({ certificate, onClose }) {
         <div className="certificate-modal-image-container">
           {isPDF ? (
             <iframe
-              src={certificate.image}
+              src={`${certificate.image}#view=FitH`}
               title={certificate.title}
               className="certificate-modal-pdf"
             />
