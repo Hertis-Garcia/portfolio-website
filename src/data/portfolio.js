@@ -141,24 +141,59 @@ export const socials = [
   },
 ];
 
-
 export const certifications = [
   {
     title: 'The Complete 2026 Software Testing Bootcamp',
-    issuer: 'Udemy — Tarek Roshdy',
-    image: '/certifications/software-testing.jpg',
+    issuer: 'Udemy — Tarek Roshdy, Nezam Academy',
+    image: '/certs/testingbootcamp.jpg',
     link: '',
   },
   {
     title: 'Software QA Manual Testing',
     issuer: 'MST CONNECT Educational Consultancy',
-    image: '/certifications/manual-testing.jpg',
+    image: '/certs/bootcamp.jpg',
+    link: '',
+  },
+  {
+    title: 'SQL (Intermediate)',
+    issuer: 'HackerRank',
+    image: '/certs/sql-intermediate.jpg',
+    link: '',
+  },
+  {
+    title: 'SQL (Basic)',
+    issuer: 'HackerRank',
+    image: '/certs/sql-basic.jpg',
+    link: '',
+  },
+  {
+    title: 'Foundational C# with Microsoft',
+    issuer: 'freeCodeCamp — Microsoft',
+    image: '/certs/foundational-csharp.png',
+    link: 'https://freecodecamp.org/certification/hertisgarcia/foundational-c-sharp-with-microsoft',
+  },
+  {
+    title: 'Google Chrome DevTools',
+    issuer: 'Curso',
+    image: '/certs/google-chrome-dev-tools.jpg',
+    link: '',
+  },
+  {
+    title: 'Cyber Threat Management',
+    issuer: 'Cisco Networking Academy',
+    image: '/certs/cyber-threat-management.pdf',
+    link: '',
+  },
+  {
+    title: 'Endpoint Security',
+    issuer: 'Cisco Networking Academy',
+    image: '/certs/endpoint-security.pdf',
     link: '',
   },
   {
     title: 'Introduction to Cybersecurity',
     issuer: 'Cisco Networking Academy',
-    image: '/certifications/cybersecurity.jpg',
+    image: '/certs/intro-to-cybersecurity.pdf',
     link: '',
   },
 ]
@@ -180,7 +215,7 @@ export const technologies = [
     tools: [
       { name: 'Playwright', icon: 'playwright' },
       { name: 'Postman', icon: 'postman' },
-      { name: 'JMeter', icon: 'Jmeter' },
+      { name: 'JMeter', icon: 'JMeter' },
     ],
   },
   {

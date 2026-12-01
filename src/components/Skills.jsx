@@ -1,5 +1,5 @@
-
-import { useState } from 'react'
+import { useState, useLayoutEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { useReveal } from '../hooks/useReveal'
 import { certifications, technologies } from '../data/portfolio'
 import { colors } from '../styles/tokens'
@@ -17,7 +17,7 @@ const iconMap = {
   csharp: `${deviconBase}/csharp/csharp-original.svg`,
   playwright: `${deviconBase}/playwright/playwright-original.svg`,
   postman: `${deviconBase}/postman/postman-original.svg`,
-  jmeter: `${deviconBase}/jmeter/jmeter-original.svg`,
+  jmeter: '/Jmeter.png',
   git: `${deviconBase}/git/git-original.svg`,
   github: `${deviconBase}/github/github-original.svg`,
   githubactions: `${deviconBase}/githubactions/githubactions-original.svg`,
@@ -65,6 +65,8 @@ function CertificationList({ items, onPreview }) {
 function CertificateModal({ certificate, onClose }) {
   if (!certificate) return null
 
+  const isPDF = certificate.image.toLowerCase().endsWith('.pdf')
+
   return (
     <div
       className="certificate-modal-overlay"
@@ -74,8 +76,9 @@ function CertificateModal({ certificate, onClose }) {
         className="certificate-modal"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Header */}
         <div className="certificate-modal-header">
-          <div>
+          <div className="certificate-modal-heading">
             <p className="certificate-modal-title">
               {certificate.title}
             </p>
@@ -85,6 +88,7 @@ function CertificateModal({ certificate, onClose }) {
             </p>
           </div>
 
+          {/* Close Button */}
           <button
             type="button"
             className="certificate-modal-close"
@@ -95,14 +99,24 @@ function CertificateModal({ certificate, onClose }) {
           </button>
         </div>
 
+        {/* Certificate Viewer */}
         <div className="certificate-modal-image-container">
-          <img
-            src={certificate.image}
-            alt={certificate.title}
-            className="certificate-modal-image"
-          />
+          {isPDF ? (
+            <iframe
+              src={certificate.image}
+              title={certificate.title}
+              className="certificate-modal-pdf"
+            />
+          ) : (
+            <img
+              src={certificate.image}
+              alt={certificate.title}
+              className="certificate-modal-image"
+            />
+          )}
         </div>
 
+        {/* External Credential Link */}
         {certificate.link && (
           <a
             href={certificate.link}
@@ -113,12 +127,24 @@ function CertificateModal({ certificate, onClose }) {
             View credential online ↗
           </a>
         )}
+
+        {/* PDF Open Link */}
+        {isPDF && (
+          <a
+            href={certificate.image}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="certificate-modal-link"
+          >
+            Open PDF in new tab ↗
+          </a>
+        )}
       </div>
     </div>
   )
 }
 
-/* ── Technology Groups ────────────────────────── */
+/* ── Technology Groups ───────────────────────── */
 function TechnologyGroups({ groups }) {
   return (
     <div>
@@ -170,10 +196,69 @@ function TechnologyGroups({ groups }) {
   )
 }
 
-/* ── Skills Section ───────────────────────────── */
+/* ── Skills Section ─────────────────────────── */
 export default function Skills() {
   const ref = useReveal()
   const [selectedCertificate, setSelectedCertificate] = useState(null)
+
+  const scrollPositionRef = useRef(0)
+
+  /* ── Capture Scroll Position Before Opening ── */
+  const openCertificate = (certificate) => {
+    scrollPositionRef.current = window.scrollY
+    setSelectedCertificate(certificate)
+  }
+
+  /* ── Lock Scroll & Restore Original Position ── */
+  useLayoutEffect(() => {
+    if (!selectedCertificate) return
+
+    const body = document.body
+    const html = document.documentElement
+    const scrollPosition = scrollPositionRef.current
+
+    const previousBodyStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    }
+
+    const previousHtmlOverflow = html.style.overflow
+    const previousScrollBehavior = html.style.scrollBehavior
+
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollPosition}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
+    body.style.overflow = 'hidden'
+
+    html.style.overflow = 'hidden'
+
+    return () => {
+      body.style.position = previousBodyStyles.position
+      body.style.top = previousBodyStyles.top
+      body.style.left = previousBodyStyles.left
+      body.style.right = previousBodyStyles.right
+      body.style.width = previousBodyStyles.width
+      body.style.overflow = previousBodyStyles.overflow
+
+      html.style.overflow = previousHtmlOverflow
+
+      html.style.scrollBehavior = 'auto'
+
+      window.scrollTo({
+        top: scrollPosition,
+        left: 0,
+        behavior: 'instant',
+      })
+
+      html.style.scrollBehavior = previousScrollBehavior
+    }
+  }, [selectedCertificate])
 
   return (
     <section style={{ padding: '80px 24px' }}>
@@ -191,7 +276,7 @@ export default function Skills() {
 
           <CertificationList
             items={certifications}
-            onPreview={setSelectedCertificate}
+            onPreview={openCertificate}
           />
         </div>
 
@@ -211,11 +296,15 @@ export default function Skills() {
         </div>
       </div>
 
-      {/* Certificate Preview Modal */}
-      <CertificateModal
-        certificate={selectedCertificate}
-        onClose={() => setSelectedCertificate(null)}
-      />
+      {/* Render Modal Outside Site Stacking Context */}
+      {selectedCertificate &&
+        createPortal(
+          <CertificateModal
+            certificate={selectedCertificate}
+            onClose={() => setSelectedCertificate(null)}
+          />,
+          document.body,
+        )}
     </section>
   )
 }
