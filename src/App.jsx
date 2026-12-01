@@ -4,10 +4,17 @@ import Overview from './components/Overview'
 import TechStack from './components/TechStack'
 import Projects from './components/Projects'
 import Footer from './components/Footer'
+import Skills from './components/Skills'
 import { useEffect, useState } from 'react'
 
 const narrow = {
-  maxWidth: 560,
+  maxWidth: 1100,
+  margin: '0 auto',
+  width: '100%',
+}
+
+const wide = {
+  maxWidth: 1100,
   margin: '0 auto',
   width: '100%',
 }
@@ -25,7 +32,9 @@ export default function App() {
 
     function handlePointerMove(event) {
       const target = event.target
-      const active = target instanceof Element && Boolean(target.closest(interactiveSelector))
+      const active =
+        target instanceof Element &&
+        Boolean(target.closest(interactiveSelector))
 
       setCursor({
         x: event.clientX,
@@ -61,6 +70,7 @@ export default function App() {
           transform: `translate3d(${cursor.x}px, ${cursor.y}px, 0) translate(-50%, -50%)`,
         }}
       />
+
       <div
         className={`cursor-dot${cursor.visible ? ' visible' : ''}`}
         style={{
@@ -74,14 +84,15 @@ export default function App() {
 
       <Divider />
 
-      <div style={narrow}>
+      <div style={wide}>
         <Overview />
       </div>
 
       <Divider />
 
+      {/* Skills directly below Overview */}
       <div style={narrow}>
-        <TechStack />
+        <Skills />
       </div>
 
       <Divider />

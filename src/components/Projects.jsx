@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useReveal } from "../hooks/useReveal";
 import { projects } from "../data/portfolio";
@@ -13,91 +14,132 @@ function ProjectCard({ project }) {
       onMouseLeave={() => setHovered(false)}
       style={{
         background: hovered ? "#080808" : colors.black,
-        padding: "24px 20px",
         display: "flex",
         flexDirection: "column",
-        gap: 9,
         textAlign: "left",
-        borderTop: hovered
+        border: hovered
           ? `1px solid ${colors.primary}`
-          : "1px solid transparent",
+          : `1px solid ${colors.border}`,
+        borderRadius: 10,
         transition: "all 0.18s",
+        overflow: "hidden",
       }}
     >
-      <span
-        style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: 10,
-          color: colors.tertiary,
-          letterSpacing: "0.08em",
-        }}
-      >
-        {project.num}
-      </span>
+      {/* Project Thumbnail */}
+      {project.image && (
+        <div
+          style={{
+            width: "100%",
+            aspectRatio: "16 / 9",
+            overflow: "hidden",
+            background: "#111",
+          }}
+        >
+          <img
+            src={project.image}
+            alt={`${project.name} preview`}
+            loading="lazy"
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              display: "block",
+              transition: "transform 0.3s ease",
+              transform: hovered ? "scale(1.03)" : "scale(1)",
+            }}
+          />
+        </div>
+      )}
 
-      <p
+      {/* Card Content */}
+      <div
         style={{
-          fontFamily: "'Syne', sans-serif",
-          fontWeight: 700,
-          fontSize: 15,
-          color: colors.primary,
-          lineHeight: 1.2,
-        }}
-      >
-        {project.name}
-      </p>
-
-      <p
-        style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: 11,
-          color: colors.secondary,
-          lineHeight: 1.7,
+          padding: "24px 20px",
+          display: "flex",
+          flexDirection: "column",
+          gap: 9,
           flex: 1,
         }}
       >
-        {project.desc}
-      </p>
+        <span
+          style={{
+            fontFamily: "'Space Mono', monospace",
+            fontSize: 10,
+            color: colors.tertiary,
+            letterSpacing: "0.08em",
+          }}
+        >
+          {project.num}
+        </span>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            style={{
-              fontFamily: "'Space Mono', monospace",
-              fontSize: 9,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              color: colors.tertiary,
-              border: `1px solid ${colors.border}`,
-              padding: "2px 7px",
-            }}
-          >
-            {tag}
-          </span>
-        ))}
+        <p
+          style={{
+            fontFamily: "'Syne', sans-serif",
+            fontWeight: 700,
+            fontSize: 15,
+            color: colors.primary,
+            lineHeight: 1.2,
+            margin: 0,
+          }}
+        >
+          {project.name}
+        </p>
+
+        <p
+          style={{
+            fontFamily: "'Space Mono', monospace",
+            fontSize: 11,
+            color: colors.secondary,
+            lineHeight: 1.7,
+            flex: 1,
+            margin: 0,
+          }}
+        >
+          {project.desc}
+        </p>
+
+        {/* Tags */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+          {project.tags.map((tag) => (
+            <span
+              key={tag}
+              style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: 9,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: colors.tertiary,
+                border: `1px solid ${colors.border}`,
+                padding: "2px 7px",
+              }}
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+
+        {/* Project Link */}
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            fontFamily: "'Space Mono', monospace",
+            fontSize: 10,
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: hovered ? colors.secondary : colors.tertiary,
+            textDecoration: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 5,
+            marginTop: 2,
+            transition: "color 0.15s",
+          }}
+        >
+          View Project →
+        </a>
       </div>
-
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: 10,
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          color: hovered ? colors.secondary : colors.tertiary,
-          textDecoration: "none",
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 5,
-          marginTop: 2,
-          transition: "color 0.15s",
-        }}
-      >
-        View Project →
-      </a>
     </div>
   );
 }
@@ -105,9 +147,11 @@ function ProjectCard({ project }) {
 export default function Projects() {
   const ref = useReveal();
   const [activeCategory, setActiveCategory] = useState("cloud");
+
   const filteredProjects = projects.filter(
     (project) => project.category === activeCategory,
   );
+
   const categories = [
     { id: "cloud", label: "Cloud" },
     { id: "qa", label: "QA" },
@@ -117,6 +161,7 @@ export default function Projects() {
     <section id="projects" style={{ padding: "80px 24px" }}>
       <SectionLabel>Projects</SectionLabel>
 
+      {/* Category Filters */}
       <div
         style={{
           display: "flex",
@@ -156,16 +201,17 @@ export default function Projects() {
         })}
       </div>
 
-  <div
-  ref={ref}
-  className="reveal projects-grid"
-  style={{
-    display: "grid",
-    gap: 1,
-    background: "#111",
-    border: "1px solid #111",
-  }}
->
+      {/* Project Grid */}
+      <div
+        ref={ref}
+        className="reveal projects-grid"
+        style={{
+          display: "grid",
+          gap: 16,
+          background: "transparent",
+          border: "none",
+        }}
+      >
         {filteredProjects.map((project) => (
           <ProjectCard key={project.num} project={project} />
         ))}

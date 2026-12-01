@@ -3,155 +3,85 @@ import { colors } from "../styles/tokens";
 
 export default function Hero() {
   return (
-    <section
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "120px 24px 0",
-        textAlign: "center",
-      }}
-    >
-      {/* Status tag */}
-      <p
-        className="fade-item"
-        style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: 10,
-          letterSpacing: "0.22em",
-          textTransform: "uppercase",
-          color: colors.secondary,
-          marginBottom: 28,
-          animationDelay: "0.1s",
-        }}
-      >
-        Available for work &nbsp;·&nbsp; Manila, PH
-      </p>
+    <section className="hero-layout">
+      {/* LEFT: Introduction */}
+      <div className="hero-content">
+        <p className="fade-item hero-status" style={{ animationDelay: "0.1s" }}>
+          Available for opportunities · Manila, PH
+        </p>
 
-      {/* Name */}
-      <h1
-        className="fade-item"
-        style={{
-          fontFamily: "'Syne', sans-serif",
-          fontWeight: 900,
-          fontSize: "clamp(56px, 11vw, 96px)",
-          lineHeight: 0.88,
-          letterSpacing: "-0.04em",
-          color: colors.primary,
-          marginBottom: 28,
-          animationDelay: "0.25s",
-        }}
-      >
-        D.Garcia
-        <br />
-        
-      </h1>
+        <h1 className="fade-item hero-name" style={{ animationDelay: "0.25s" }}>
+          D.Garcia
+        </h1>
 
-      {/* Role */}
-      <p
-        className="fade-item"
-        style={{
-          fontFamily: "'Space Mono', monospace",
-          fontSize: 12,
-          color: colors.secondary,
-          letterSpacing: "0.06em",
-          marginBottom: 44,
-          animationDelay: "0.4s",
-        }}
-      >
-       Interests: Software QA &nbsp;/&nbsp; DevOps Engineer
-      </p>
+        <p className="fade-item hero-role" style={{ animationDelay: "0.4s" }}>
+          DevOps&nbsp; / &nbsp;Quality Assurance&nbsp; / &nbsp;AI Automation
+        </p>
 
-      {/* CTA buttons */}
-      <div
-        className="fade-item"
-        style={{ display: "flex", gap: 12, animationDelay: "0.55s" }}
-      >
-        <HeroButton href="#projects" primary>
-          View Work
-        </HeroButton>
-        <HeroButton href="mailto:you@email.com" primary>
-          Contact
-        </HeroButton>
+        <p
+          className="fade-item hero-description"
+          style={{ animationDelay: "0.5s" }}
+        >
+          I am passionate about understanding software from end to end,
+          optimizing processes through automation and continuous improvement,
+          and ensuring the delivery of functional, reliable software that meets
+          both technical and user expectations.
+        </p>
       </div>
 
-      {/* Scroll hint */}
+      {/* RIGHT: Profile + Buttons */}
       <div
-        style={{
-          marginTop: "auto",
-          paddingBottom: 36,
-          paddingTop: 48,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 8,
-          opacity: 0,
-          bottom: 36,
-          left: "50%",
-          transform: "translateX(-50%)",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 8,
-          opacity: 0,
-          animation: "fadeUp 0.5s ease forwards 1.1s",
-        }}
+        className="fade-item hero-image-container"
+        style={{ animationDelay: "0.45s" }}
       >
-        <span
-          style={{
-            fontFamily: "'Space Mono', monospace",
-            fontSize: 9,
-            letterSpacing: "0.2em",
-            color: colors.tertiary,
-            textTransform: "uppercase",
-          }}
-        >
-          scroll
-        </span>
-        <div
-          style={{
-            width: 1,
-            height: 36,
-            background: `linear-gradient(to bottom, ${colors.tertiary}, transparent)`,
-          }}
-        />
+        <div className="hero-image-frame">
+          <img
+            src="/hero-anime.webp"
+            alt="Anime portrait"
+            className="hero-image hero-image-anime"
+          />
+
+          <img src="/profile.jpg" alt="Darius Garcia" className="hero-image" />
+        </div>
+
+        <div className="hero-actions">
+          <HeroButton href="https://canva.link/a2kmw1wm2mswxbb">
+            Resume
+          </HeroButton>
+
+          <HeroButton href="mailto:darius.forworkgarcia@gmail.com">
+            Contact Me
+          </HeroButton>
+
+          <HeroButton href="#projects">Projects</HeroButton>
+        </div>
       </div>
     </section>
   );
 }
 
-function HeroButton({ href, primary = false, children }) {
+function HeroButton({ href, children }) {
   const [hovered, setHovered] = useState(false);
-
-  const base = {
-    fontFamily: "'Space Mono', monospace",
-    fontSize: 10,
-    letterSpacing: "0.16em",
-    textTransform: "uppercase",
-    textDecoration: "none",
-    padding: "11px 22px",
-    border: `1px solid ${primary ? colors.primary : colors.tertiary}`,
-    color: primary ? colors.primary : colors.secondary,
-    background: "none",
-    transition: "all 0.18s",
-    cursor: "pointer",
-  };
-
-  const hoverStyle = hovered
-    ? {
-        background: primary ? colors.primary : "transparent",
-        color: primary ? colors.black : colors.primary,
-        borderColor: colors.primary,
-      }
-    : {};
 
   return (
     <a
       href={href}
-      style={{ ...base, ...hoverStyle }}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      style={{
+        fontFamily: "'Space Mono', monospace",
+        fontSize: 10,
+        letterSpacing: "0.12em",
+        textTransform: "uppercase",
+        textDecoration: "none",
+        padding: "12px 18px",
+        border: `1px solid ${hovered ? colors.primary : colors.border}`,
+        color: hovered ? colors.black : colors.primary,
+        background: hovered ? colors.primary : "transparent",
+        transition: "all 0.2s ease",
+      }}
     >
       {children}
     </a>
