@@ -115,6 +115,15 @@ export const projects = [
     tags: ['Google Docs', 'QA Testing', 'Test Documentation'],
     link: 'https://docs.google.com/document/d/1m9JxIMF4TNOavrIrRmE34pQLsLVMPBDYyQs8z9eASmc/edit?usp=sharing',
   },
+    {
+    num: '07',
+    category: 'automation',
+    name: 'AI-Powered Automated Content Moderation and Social Media Publishing',
+    desc: 'Automated MP3 and MP4 transcription, AI-powered harmful content detection, and moderation workflows triggered by Google Drive uploads. Integrated automated publishing to Facebook, Instagram, and LinkedIn while preventing flagged content from being posted.',
+    image: '/project_thumbnails/zapier-logo.png',
+    tags: ['Zapier', 'Google Drive', 'OpenAI API', 'Facebook', 'Instagram', 'LinkedIn'],
+    link: 'https://canva.link/my4dtccrfbeb7hm',
+  },
 ];
 
 

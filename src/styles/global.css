@@ -190,7 +190,22 @@ button {
   grid-template-columns: repeat(3, minmax(240px, 350px));
   justify-content: center;
 }
+/* ── Project Technology Tags ───────────────────── */
 
+.project-tags span {
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Brighten all tags when the project card is hovered */
+.project-card:hover .project-tags span {
+  color: #a0a0a0 !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  background: rgba(255, 255, 255, 0.04);
+}
 /* ── Overview ──────────────────────────────────── */
 .overview-grid {
   display: grid;

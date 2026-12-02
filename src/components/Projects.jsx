@@ -10,6 +10,7 @@ function ProjectCard({ project }) {
 
   return (
     <div
+      className="project-card"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
@@ -99,7 +100,10 @@ function ProjectCard({ project }) {
         </p>
 
         {/* Tags */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+        <div
+          className="project-tags"
+          style={{ display: "flex", flexWrap: "wrap", gap: 5 }}
+        >
           {project.tags.map((tag) => (
             <span
               key={tag}
@@ -155,6 +159,7 @@ export default function Projects() {
   const categories = [
     { id: "cloud", label: "Cloud" },
     { id: "qa", label: "QA" },
+    { id: "automation", label: "Automation" },
   ];
 
   return (
