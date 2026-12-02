@@ -56,6 +56,15 @@ export const stack = [
   {
     label: 'QA & Testing Tools',
     pills: ['Playwright', 'Postman', 'Jira', 'Zephyr', 'Test Case Design', 'Defect Tracking', 'API Testing', 'Functional Testing', 'Regression Testing', 'Smoke Testing', 'User Acceptance Testing (UAT)'],
+  },
+    {
+    label: 'Automation',
+    pills: [
+      { name: 'Zapier', icon: 'zapier' },
+      { name: 'Make', icon: 'make' },
+      { name: 'n8n', icon: 'n8n' },
+      { name: 'Power Automate', icon: 'powerautomate' },
+    ],
   }
 ]
 
@@ -123,6 +132,15 @@ export const projects = [
     image: '/project_thumbnails/zapier-logo.png',
     tags: ['Zapier', 'Google Drive', 'OpenAI API', 'Facebook', 'Instagram', 'LinkedIn'],
     link: 'https://canva.link/my4dtccrfbeb7hm',
+  },
+      {
+    num: '08',
+    category: 'automation',
+    name: 'Automated Job Hunting Tracker',
+    desc: 'Developed a two-step job hunting automation that collects daily job alert notifications from LinkedIn and JobStreet through Gmail and automatically logs them into Google Sheets. Centralizes job opportunities, minimizes manual tracking, and streamlines the job search process.',
+    image: '/project_thumbnails/job-tracker.png',
+    tags: ['Zapier', 'Gmail', 'Google Sheets', 'LinkedIn', 'JobStreet'],
+    link: 'https://canva.link/gjly35vfa9892oo',
   },
 ];
 
@@ -207,41 +225,4 @@ export const certifications = [
   },
 ]
 
-export const technologies = [
-  {
-    category: 'Development',
-    tools: [
-      { name: 'JavaScript', icon: 'javascript' },
-      { name: 'TypeScript', icon: 'typescript' },
-      { name: 'React', icon: 'react' },
-      { name: 'Python', icon: 'python' },
-      { name: 'Java', icon: 'java' },
-      { name: 'C#', icon: 'csharp' },
-    ],
-  },
-  {
-    category: 'QA & Automation',
-    tools: [
-      { name: 'Playwright', icon: 'playwright' },
-      { name: 'Postman', icon: 'postman' },
-      { name: 'JMeter', icon: 'JMeter' },
-    ],
-  },
-  {
-    category: 'DevOps & Version Control',
-    tools: [
-      { name: 'Git', icon: 'git' },
-      { name: 'GitHub', icon: 'github' },
-      { name: 'GitHub Actions', icon: 'githubactions' },
-      { name: 'AWS', icon: 'amazonwebservices' },
-    ],
-  },
-  {
-    category: 'Database',
-    tools: [
-      { name: 'MySQL', icon: 'mysql' },
-      { name: 'Microsoft SQL Server', icon: 'microsoftsqlserver' },
-      { name: 'MongoDB', icon: 'mongodb' },
-    ],
-  },
-]
+
