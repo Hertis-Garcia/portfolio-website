@@ -187,8 +187,10 @@ button {
 /* ── Projects ──────────────────────────────────── */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(240px, 350px));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 350px));
   justify-content: center;
+  gap: 16px;
+  width: 100%;
 }
 /* ── Project Technology Tags ───────────────────── */
 
