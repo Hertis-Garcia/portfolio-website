@@ -142,6 +142,15 @@ export const projects = [
     tags: ['Zapier', 'Gmail', 'Google Sheets', 'LinkedIn', 'JobStreet'],
     link: 'https://canva.link/gjly35vfa9892oo',
   },
+        {
+    num: '09',
+    category: 'qa',
+    name: 'Automation Testing for OpsTicket Ticketing System',
+    desc: '-	Developed a Playwright-based automation framework using the Page Object Model (POM) to validate ticketing workflows, including login, ticket creation, assignment, and management, through functional, smoke, regression, and cross-browser testing.',
+    image: '/project_thumbnails/playwright-logo.png',
+    tags: ['Playwright', 'TypeScript', 'JavaScript', 'Node.js', 'Git', 'Jira', 'Linux'],
+    link: 'https://github.com/Hertis-Garcia/OpsTicket',
+  },
 ];
 
 

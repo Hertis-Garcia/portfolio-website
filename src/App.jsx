@@ -84,25 +84,26 @@ export default function App() {
 
       <Divider />
 
-      <div style={wide}>
-        <Overview />
-      </div>
-
-      <Divider />
-
-      {/* Skills directly below Overview */}
-      <div style={narrow}>
-        <Skills />
-      </div>
-
-      <Divider />
-
       <div style={narrow}>
         <Projects />
       </div>
 
+
+      <Divider/>
+
+             <div style={wide}>
+        <Overview />
+      </div>
+
+
       <Divider />
 
+      <div style={narrow}>
+        <Skills />
+      </div>
+
+
+      <Divider />
       <div style={narrow}>
         <Footer />
       </div>
