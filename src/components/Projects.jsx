@@ -24,6 +24,9 @@ function ProjectCard({ project }) {
         borderRadius: 10,
         transition: "all 0.18s",
         overflow: "hidden",
+        overflow: "hidden",
+        height: "100%",
+        width: "100%",
       }}
     >
       {/* Project Thumbnail */}
@@ -207,18 +210,35 @@ export default function Projects() {
       </div>
 
       {/* Project Grid */}
+      {/* Horizontal Scrollable Project Section */}
       <div
         ref={ref}
-        className="reveal projects-grid"
+        className="reveal projects-scroll"
         style={{
-          display: "grid",
+          display: "flex",
           gap: 16,
-          background: "transparent",
-          border: "none",
+          overflowX: "auto",
+          overflowY: "hidden",
+          paddingBottom: 16,
+          scrollBehavior: "smooth",
+          scrollSnapType: "x mandatory",
+          WebkitOverflowScrolling: "touch",
+          scrollbarWidth: "thin",
+          scrollbarColor: `${colors.primary} ${colors.black}`,
         }}
       >
         {filteredProjects.map((project) => (
-          <ProjectCard key={project.num} project={project} />
+          <div
+            key={project.num}
+            style={{
+              flex: "0 0 320px",
+              minWidth: 0,
+              display: "flex",
+              scrollSnapAlign: "start",
+            }}
+          >
+            <ProjectCard project={project} />
+          </div>
         ))}
       </div>
     </section>

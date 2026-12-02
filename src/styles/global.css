@@ -895,5 +895,52 @@ button {
   .certificate-modal-link {
     padding: 12px;
   }
+/* ========================================
+   HORIZONTAL PROJECT SCROLL
+======================================== */
 
+.projects-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Keep project cards at a fixed width */
+.projects-scroll > div {
+  flex: 0 0 320px;
+  min-width: 320px;
+  scroll-snap-align: start;
+}
+
+/* Webkit scrollbar */
+.projects-scroll::-webkit-scrollbar {
+  height: 5px;
+}
+
+.projects-scroll::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.projects-scroll::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 10px;
+}
+
+.projects-scroll::-webkit-scrollbar-thumb:hover {
+  background: #888;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .projects-scroll > div {
+    flex: 0 0 85%;
+    min-width: 85%;
+  }
+}
 }
