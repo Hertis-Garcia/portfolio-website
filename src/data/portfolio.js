@@ -155,7 +155,7 @@ export const projects = [
     num: '10',
     category: 'automation',
     name: 'Automated Xero Financial Reporting and Asana Task Management',
-    desc: 'Developed a two-step job hunting automation that collects daily job alert notifications from LinkedIn and JobStreet through Gmail and automatically logs them into Google Sheets. Centralizes job opportunities, minimizes manual tracking, and streamlines the job search process.',
+    desc: 'Developed an automated workflow using Make to retrieve transaction-level financial data from Xero, generate CSV reports matching the manually downloaded Account Transactions report, and automatically upload the generated file as an attachment to completed Asana tasks.',
     image: '/project_thumbnails/make-logo.jpg',
     tags: ['Make', 'Xero API', 'Asana API', 'CSV', 'Workflow Automation'],
     link: 'https://us2.make.com/public/shared-scenario/6mCVwerYuTw/integration-asana-xero-tools-google-s',
