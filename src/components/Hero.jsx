@@ -11,7 +11,7 @@ export default function Hero() {
         </p>
 
         <h1 className="fade-item hero-name" style={{ animationDelay: "0.25s" }}>
-          D.Garcia
+          Darius Garcia
         </h1>
 
         <p className="fade-item hero-role" style={{ animationDelay: "0.4s" }}>
