@@ -160,6 +160,15 @@ export const projects = [
     tags: ['Make', 'Xero API', 'Asana API', 'CSV', 'Workflow Automation'],
     link: 'https://us2.make.com/public/shared-scenario/6mCVwerYuTw/integration-asana-xero-tools-google-s',
   },
+          {
+    num: '11',
+    category: 'automation',
+    name: 'GDFI – Internal Ticketing System',
+    desc: 'Developed an internal ticketing system for Global Dominion Financing Inc. (GDFI) to streamline production defect reporting and issue tracking. Integrated Power Automate workflows to send automated notifications to administrators, assigned personnel, and ticket submitters regarding ticket assignments, processing status, and updates, improving communication and issue resolution visibility.',
+    image: '/project_thumbnails/gdfi-logo.png',
+    tags: ['Microsoft Power Apps', 'Power Automate', 'SharePoint'],
+    link: 'https://apps.powerapps.com/play/e/12e3e801-473a-e408-adf1-bc4d82de728c/a/bc5ef022-5a57-4eb0-87b3-67871427b938?tenantId=08195d68-0190-47b8-8344-b172f23ce9c5&hint=ca51599d-3253-45bb-9d3a-30aae9e7bcfb&sourcetime=1796296409632',
+  },
 ];
 
 
