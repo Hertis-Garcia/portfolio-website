@@ -250,6 +250,24 @@ export const certifications = [
     image: '/certs/intro-to-cybersecurity.png',
     link: '',
   },
+    {
+    title: 'Zapier Automation Training',
+    issuer: 'Tara AI Community',
+    image: '/certs/zapier-cert.png',
+    link: '',
+  },
+      {
+    title: 'Make.com Automation Training',
+    issuer: 'Tara AI Community',
+    image: '/certs/make-cert.png',
+    link: '',
+  },
+        {
+    title: 'n8n Automation Training',
+    issuer: 'Tara AI Community',
+    image: '/certs/n8n-cert.png',
+    link: '',
+  },
 ]
 
 
