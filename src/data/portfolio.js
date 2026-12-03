@@ -93,7 +93,7 @@ export const projects = [
     category: 'cloud',
     name: 'Cross-Platform Automation Toolkit',
     desc: 'Developed Bash and Batch scripts to automate system administration, backups, log management, monitoring, and deployment tasks across Linux and Windows environments, reducing manual effort and improving operational efficiency.',
-    image: '/projects/automation-toolkit.png',
+    image: '/project_thumbnails/linux-logo.png',
     tags: ['Bash', 'Batch Scripting', 'Linux', 'Windows', 'Automation', 'DevOps'],
     link: '#',
   },
@@ -111,7 +111,7 @@ export const projects = [
     category: 'qa',
     name: 'Software Testing Documentation & Workflow Management',
     desc: 'Created and maintained test plans, test cases, defect reports, and test data while managing testing workflows and defect tracking through Jira and Trello.',
-    image: '/projects/testing-workflow.png',
+    image: '/project_thumbnails/jira-logo.png',
     tags: ['Jira', 'QA Testing'],
     link: 'https://dariusforworkgarcia.atlassian.net/jira/software/projects/KAN/list?jql=project+%3D+KAN+ORDER+BY+cf%5B10019%5D+ASC&atlOrigin=eyJpIjoiZjYyZjE1NzNkNjAyNDUwZWFmMmRjNDAyY2Q2N2I1ZWMiLCJwIjoiaiJ9',
   },
@@ -150,6 +150,15 @@ export const projects = [
     image: '/project_thumbnails/playwright-logo.png',
     tags: ['Playwright', 'TypeScript', 'JavaScript', 'Node.js', 'Git', 'Jira', 'Linux'],
     link: 'https://github.com/Hertis-Garcia/OpsTicket',
+  },
+        {
+    num: '10',
+    category: 'automation',
+    name: 'Automated Xero Financial Reporting and Asana Task Management',
+    desc: 'Developed a two-step job hunting automation that collects daily job alert notifications from LinkedIn and JobStreet through Gmail and automatically logs them into Google Sheets. Centralizes job opportunities, minimizes manual tracking, and streamlines the job search process.',
+    image: '/project_thumbnails/make-logo.jpg',
+    tags: ['Make', 'Xero API', 'Asana API', 'CSV', 'Workflow Automation'],
+    link: 'https://us2.make.com/public/shared-scenario/6mCVwerYuTw/integration-asana-xero-tools-google-s',
   },
 ];
 
